@@ -54,3 +54,14 @@ function Confirm-TTName {
     param([Parameter(Mandatory)][string]$Name)
     if ($Name -notlike 'TT-*') { throw "Refusing to touch '$Name': lab clean-up only deletes objects named TT-..." }
 }
+
+function Assert-TTGraph {
+    <# Stops unless you're signed in to Microsoft Graph, and shows which tenant the lab will touch. #>
+    param([string[]]$Scopes)
+    $ctx = Get-MgContext
+    if (-not $ctx) { throw "Not signed in. Run Connect-MgGraph -Scopes $($Scopes -join ',') first." }
+    $missing = @($Scopes | Where-Object { $_ -notin $ctx.Scopes })
+    if ($missing) { Write-Warning "Your Graph sign-in is missing: $($missing -join ', '). Some checks may fail. Reconnect with Connect-MgGraph -Scopes $($Scopes -join ',')." }
+    Write-Host "Tenant: $($ctx.TenantId) as $($ctx.Account)" -ForegroundColor Cyan
+    return $ctx
+}

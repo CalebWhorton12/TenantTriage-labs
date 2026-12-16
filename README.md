@@ -17,7 +17,18 @@ These go with [TenantTriage](https://tenanttriage.pages.dev), a free browser sim
 
 Do lab 00 first. It sets a budget, so you hear about it if anything is left running.
 
-MD-102 and SC-300 labs are next. [Ask for a lab](../../issues/new?template=request-a-lab.yml) if there's one you want sooner.
+## Microsoft 365 labs
+
+These need a test tenant with trial licences. Use a fresh trial tenant, never a work one.
+
+| Lab | You'll practise | Licence |
+| --- | --- | --- |
+| [SC-300 01 Break-glass and Conditional Access](labs/sc300-01-breakglass-ca) | An emergency access account, an exclusion group, an MFA-for-admins policy in report-only, and the What If tool | Entra ID P1 or P2 |
+| [MD-102 01 Compliance and Conditional Access](labs/md102-01-compliance-ca) | A Windows compliance policy for a pilot group, and a report-only policy that requires a compliant device for Office 365 | Intune and Entra ID P1 |
+
+The Microsoft 365 labs use the Microsoft Graph PowerShell SDK (`Install-Module Microsoft.Graph -Scope CurrentUser`) and sign in with `Connect-MgGraph`. Each README lists the scopes it needs.
+
+More are planned: Autopilot and the Enrollment Status Page, Win32 apps, Remediations, authentication methods and passkeys, and Privileged Identity Management. [Ask for a lab](../../issues/new?template=request-a-lab.yml) if there's one you want sooner.
 
 ## How each lab works
 

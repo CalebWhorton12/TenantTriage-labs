@@ -1,0 +1,29 @@
+name: This doesn't match the real portal
+description: A lab step, script or behaviour that works differently in Microsoft's portal.
+title: "Mismatch: "
+labels: ["accuracy"]
+body:
+  - type: input
+    id: scenario
+    attributes:
+      label: Which lab?
+      description: The lab folder, e.g. az104-02-policy-and-locks, and the step.
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: What's different?
+      description: What TenantTriage shows or does, and what the real portal shows or does.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A Microsoft Learn link, if you have one.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images in here. Please blur tenant names, user names and IDs.

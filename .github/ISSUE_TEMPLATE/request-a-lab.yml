@@ -1,0 +1,43 @@
+name: Request a lab
+description: Ask for an incident or guided lab on a topic you want to practise.
+title: "Lab request: "
+labels: ["lab request"]
+body:
+  - type: dropdown
+    id: exam
+    attributes:
+      label: Exam
+      options:
+        - AZ-104
+        - AZ-305
+        - AZ-700
+        - MD-102
+        - MS-102
+        - MS-700
+        - SC-200
+        - SC-300
+        - SC-401
+        - AB-650
+        - AB-900
+        - AI-103
+        - AI-300
+        - Other or not exam-specific
+    validations:
+      required: true
+  - type: textarea
+    id: topic
+    attributes:
+      label: What do you want to practise?
+      description: The skill or the kind of problem. A link to the Microsoft Learn page helps.
+      placeholder: e.g. Fixing an Azure Policy assignment that blocks a deployment it shouldn't
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of lab?
+      options:
+        - Incident (something's broken, fix it)
+        - Guided lab (build it step by step)
+        - Real-tenant lab (in my own test subscription or tenant)
+        - Don't mind

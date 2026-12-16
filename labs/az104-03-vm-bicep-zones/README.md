@@ -105,6 +105,6 @@ It deletes the resource group `TT-lab03-rg`, which removes the VM, its disks, th
 - [Quickstart: Create an Ubuntu Linux VM using a Bicep file](https://learn.microsoft.com/azure/virtual-machines/linux/quick-create-bicep)
 - [Availability zones overview](https://learn.microsoft.com/azure/reliability/availability-zones-overview)
 - [Change the size of a virtual machine](https://learn.microsoft.com/azure/virtual-machines/sizes/resize-vm)
-- [Attach a data disk to a Linux VM with PowerShell](https://learn.microsoft.com/azure/virtual-machines/linux/attach-disk-ps)
+- [Attach a data disk with PowerShell](https://learn.microsoft.com/azure/virtual-machines/windows/attach-disk-ps) (written for Windows, but the zonal disk cmdlets are the same for Linux)
 - [Auto-shutdown a VM](https://learn.microsoft.com/azure/virtual-machines/auto-shutdown-vm)
 - [States and billing status of Azure Virtual Machines](https://learn.microsoft.com/azure/virtual-machines/states-billing)

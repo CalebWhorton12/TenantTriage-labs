@@ -66,6 +66,10 @@ The [releases](../../releases) are signed lab packs that the TenantTriage app do
 
 The labs are written with help from AI and checked against Microsoft Learn. Each one links the Learn pages it's based on. If something's wrong, an issue is the fastest way to get it fixed.
 
+## Licence
+
+The labs, scripts and templates are open source under the [MIT licence](LICENSE). You can use, copy, change and share them, including for training at work, as long as you keep the copyright notice.
+
 ## Legal
 
 TenantTriage is an independent training project. It is not affiliated with or endorsed by Microsoft. Labs are original and contain no exam questions. You're responsible for any charges in your own subscription. Microsoft, Azure, Entra and Intune are trademarks of Microsoft.

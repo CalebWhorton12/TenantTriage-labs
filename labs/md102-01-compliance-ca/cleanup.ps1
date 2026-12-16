@@ -5,7 +5,7 @@
 
 $null = Assert-TTGraph -Scopes 'Group.ReadWrite.All','DeviceManagementConfiguration.ReadWrite.All','Policy.ReadWrite.ConditionalAccess','Policy.Read.All'
 
-Get-MgIdentityConditionalAccessPolicy -Filter "displayName eq 'TT-Require compliant device for Office 365'" | ForEach-Object {
+Get-MgIdentityConditionalAccessPolicy -All | Where-Object DisplayName -eq 'TT-Require compliant device for Office 365' | ForEach-Object {
     Confirm-TTName $_.DisplayName
     Remove-MgIdentityConditionalAccessPolicy -ConditionalAccessPolicyId $_.Id
     Write-Host "Deleted policy $($_.DisplayName)"

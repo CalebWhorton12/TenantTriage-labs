@@ -9,7 +9,7 @@ $grp = Get-MgGroup -Filter "displayName eq 'TT-lab-md102-pilot'" | Select-Object
 $all = (Invoke-MgGraphRequest -Method GET -Uri 'v1.0/deviceManagement/deviceCompliancePolicies').value
 $cp  = $all | Where-Object { $_.displayName -eq 'TT-Windows baseline' } | Select-Object -First 1
 $assigned = if ($cp) { (Invoke-MgGraphRequest -Method GET -Uri "v1.0/deviceManagement/deviceCompliancePolicies/$($cp.id)/assignments").value } else { @() }
-$ca = Get-MgIdentityConditionalAccessPolicy -Filter "displayName eq 'TT-Require compliant device for Office 365'" | Select-Object -First 1
+$ca = Get-MgIdentityConditionalAccessPolicy -All | Where-Object DisplayName -eq 'TT-Require compliant device for Office 365' | Select-Object -First 1
 
 Test-TT "Group TT-lab-md102-pilot exists" { $null -ne $grp }
 Test-TT "Compliance policy TT-Windows baseline exists for Windows" { $cp -and $cp.'@odata.type' -eq '#microsoft.graph.windows10CompliancePolicy' }

@@ -6,14 +6,14 @@
 $null = Assert-TTGraph -Scopes 'User.ReadWrite.All','Group.ReadWrite.All','RoleManagement.ReadWrite.Directory','Policy.ReadWrite.ConditionalAccess','Policy.Read.All'
 $ga = '62e90394-69f5-4237-9190-012177145e10'
 
-Get-MgIdentityConditionalAccessPolicy -Filter "displayName eq 'TT-Require MFA for admins'" | ForEach-Object {
+Get-MgIdentityConditionalAccessPolicy -All | Where-Object DisplayName -eq 'TT-Require MFA for admins' | ForEach-Object {
     Confirm-TTName $_.DisplayName
     Remove-MgIdentityConditionalAccessPolicy -ConditionalAccessPolicyId $_.Id
     Write-Host "Deleted policy $($_.DisplayName)"
 }
 Get-MgUser -Filter "displayName eq 'TT-breakglass01'" | ForEach-Object {
     Confirm-TTName $_.DisplayName
-    Get-MgRoleManagementDirectoryRoleAssignment -Filter "principalId eq '$($_.Id)' and roleDefinitionId eq '$ga'" | ForEach-Object {
+    Get-MgRoleManagementDirectoryRoleAssignment -Filter "principalId eq '$($_.Id)'" | Where-Object RoleDefinitionId -eq $ga | ForEach-Object {
         Remove-MgRoleManagementDirectoryRoleAssignment -UnifiedRoleAssignmentId $_.Id
         Write-Host "Removed Global Administrator from TT-breakglass01"
     }
